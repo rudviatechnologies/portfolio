@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Update if your Vercel URL is different
+Sitemap: https://rudviatechnologies.vercel.app/sitemap.xml

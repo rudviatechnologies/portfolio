@@ -1,0 +1,16 @@
+{
+  "name": "Rudvia Technologies",
+  "short_name": "Rudvia",
+  "description": "Create Without Limits. Modern website development, mobile app development, UI/UX design, and creative technology studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbfaf7",
+  "theme_color": "#141414",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

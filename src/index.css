@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #fbfaf7;
+    color: #121212;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fbfaf7;
+    color: #121212;
+    overflow-x: clip;
+  }
+
+  /* Accessible focus ring matching the monochrome editorial aesthetic */
+  :focus-visible {
+    outline: 2px solid #141414;
+    outline-offset: 2px;
+  }
+
+  section[id] {
+    scroll-margin-top: 24px;
+  }
+}
+
+/* Shared Newsreader editorial display style */
+.font-editorial {
+  font-family: "Newsreader", Georgia, serif;
+  font-variation-settings: "opsz" 72;
+}
+
+/* Subtle warm porcelain paper grain overlay (very light, zero performance cost) */
+.paper-grain {
+  background-image: radial-gradient(rgba(18, 18, 18, 0.03) 0.5px, transparent 0.5px);
+  background-size: 20px 20px;
+}
+
+/* Glossy pastel badge gradients matching the reference OrbitHero cards */
+.ic-lime {
+  background: linear-gradient(150deg, #e2fc94, #acdf40);
+}
+.ic-lavender {
+  background: linear-gradient(150deg, #d2c3ff, #9c84f4);
+}
+.ic-amber {
+  background: linear-gradient(150deg, #ffc996, #ff964a);
+}
+.ic-sky {
+  background: linear-gradient(150deg, #b9d4ff, #5e8ff0);
+}
+.ic-rose {
+  background: linear-gradient(150deg, #ffc0d2, #ef6f98);
+}
+.ic-mint {
+  background: linear-gradient(150deg, #a8f0de, #38c4a2);
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #fbfaf7;
+}
+::-webkit-scrollbar-thumb {
+  background: #d9d7d2;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b5ae;
+}
