@@ -51,8 +51,8 @@ export const BRAND = {
     {
       id: "instagram",
       label: "Instagram",
-      href: "https://instagram.com/rudvia.technologies",
-      handle: "@rudvia.technologies",
+      href: "https://instagram.com/rudviatechnologies",
+      handle: "@rudviatechnologies",
     },
     {
       id: "x",
@@ -63,14 +63,14 @@ export const BRAND = {
     {
       id: "github",
       label: "GitHub",
-      href: "https://github.com/rudvia-technologies",
-      handle: "github.com/rudvia-technologies",
+      href: "https://github.com/rudviatechnologies",
+      handle: "github.com/rudviatechnologies",
     },
     {
       id: "linkedin",
       label: "LinkedIn",
-      href: "https://linkedin.com/company/rudvia-technologies",
-      handle: "linkedin.com/company/rudvia-technologies",
+      href: "https://linkedin.com/in/rudviatechnologies",
+      handle: "linkedin.com/rudviatechnologies",
     },
   ],
 };
