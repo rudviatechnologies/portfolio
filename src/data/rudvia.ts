@@ -13,7 +13,7 @@ export interface ServiceItem {
   shortDesc: string;
   description: string;
   iconBg: string;
-  iconName: "globe" | "smartphone" | "sparkles" | "palette" | "layers" | "cpu";
+  iconName: "globe" | "smartphone";
   capabilities: string[];
 }
 
@@ -32,22 +32,6 @@ export interface ProjectItem {
   accentBg: string;
 }
 
-export interface PrincipleItem {
-  index: string;
-  title: string;
-  description: string;
-  accentClass: string;
-}
-
-export interface ProcessStep {
-  step: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  outputs: string[];
-  accentClass: string;
-}
-
 export const BRAND = {
   name: "RUDVIA TECHNOLOGIES",
   shortName: "Rudvia",
@@ -55,9 +39,17 @@ export const BRAND = {
   email: "rudviatechnologies@gmail.com",
   phone: "6304497524",
   phoneHref: "tel:6304497524",
+  whatsappHref:
+    "https://wa.me/916304497524?text=Hello%20Rudvia%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project.",
   location: "Visakhapatnam · Andhra Pradesh",
   availability: "Accepting new project inquiries",
   socialLinks: [
+    {
+      id: "whatsapp",
+      label: "WhatsApp",
+      href: "https://wa.me/916304497524?text=Hello%20Rudvia%20Technologies%2C%20I%20would%20like%20to%20discuss%20a%20project.",
+      handle: "+91 6304497524",
+    },
     {
       id: "instagram",
       label: "Instagram",
@@ -90,7 +82,7 @@ export const NAV_LINKS = [
   { label: "Services", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "Pricing", href: "#pricing" },
-  { label: "Process", href: "#process" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export const ABOUT_CONTENT = {
@@ -98,122 +90,60 @@ export const ABOUT_CONTENT = {
   headlineRoman: "Where imagination meets",
   headlineItalic: "disciplined engineering.",
   intro:
-    "Rudvia Technologies is a modern creative technology studio dedicated to turning ambitious ideas into enduring digital products, intelligent systems, and distinctive brand experiences.",
+    "Rudvia Technologies is a modern technology studio dedicated to crafting responsive websites and mobile applications that help businesses grow online.",
   paragraphs: [
-    "We believe technology should never feel rigid or formulaic. Every product we shape begins with clear thinking, human-centered design, and an obsession with quiet precision — from the first architectural sketch to the final micro-interaction.",
-    "Our tagline, “Create Without Limits.”, is both a promise and a methodology: remove unnecessary friction, unite creativity with engineering rigor, and build digital experiences designed to evolve effortlessly as your vision grows.",
+    "We believe technology should never feel rigid or formulaic. Every website and app we shape begins with clear thinking, human-centered design, and quiet precision — from the first layout sketch to the final micro-interaction.",
+    "Our tagline, “Create Without Limits.”, is both a promise and a methodology: remove unnecessary friction, unite creativity with engineering rigor, and build digital experiences designed to evolve effortlessly as your business grows.",
   ],
   pillars: [
     {
       label: "Our Vision",
-      text: "To empower forward-thinking organizations and founders with technology and design that feel effortless, original, and limitless in potential.",
+      text: "To empower forward-thinking organizations and founders with websites and mobile apps that feel effortless, original, and limitless in potential.",
     },
     {
       label: "Our Mission",
-      text: "To craft resilient web platforms, thoughtful digital products, and intelligent workflows where visual elegance and technical excellence coexist seamlessly.",
+      text: "To craft resilient websites and thoughtful mobile applications where visual elegance and technical excellence coexist seamlessly.",
     },
     {
       label: "Our Approach",
-      text: "Small-batch craftsmanship meets modern architecture — deliberate discovery, rapid prototyping, clean maintainable code, and transparent collaboration.",
+      text: "Focused craftsmanship meets modern development — clear discovery, responsive design, clean maintainable code, and transparent collaboration.",
     },
   ],
 };
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "web-platforms",
+    id: "website-development",
     index: "01",
-    title: "Web Platforms & Interfaces",
-    shortDesc: "Fast, expressive websites and scalable web applications.",
+    title: "Website Development",
+    shortDesc: "Modern, responsive websites tailored to your business.",
     description:
-      "We design and engineer responsive marketing sites, interactive portfolios, SaaS dashboards, and full-stack web platforms built for clarity, speed, and longevity.",
+      "We design and develop fast, mobile-responsive websites — from clean business portfolios to dynamic, database-driven platforms with WhatsApp, social, and contact integrations.",
     iconBg: "ic-lime",
     iconName: "globe",
     capabilities: [
-      "Custom React & TypeScript Applications",
-      "Editorial Brand & Portfolio Websites",
-      "Headless CMS & E-Commerce Architectures",
-      "Performance & SEO Optimization",
+      "Custom Responsive Business & Portfolio Websites",
+      "Improved UI/UX, Animations & Interactive Sections",
+      "Contact Forms, WhatsApp & Social Media Integration",
+      "Dynamic Content, Database & Admin Dashboard",
+      "Basic SEO & Performance Optimization",
     ],
   },
   {
-    id: "product-design",
+    id: "mobile-app-development",
     index: "02",
-    title: "UI/UX & Product Design",
-    shortDesc: "Intuitive flows crafted with editorial restraint.",
+    title: "Mobile App Development",
+    shortDesc: "Clean, mobile-friendly apps connected to your web presence.",
     description:
-      "From concept exploration to interactive design systems, we shape digital products that feel calm, purposeful, and immediately familiar across desktop and mobile screens.",
-    iconBg: "ic-lavender",
-    iconName: "layers",
-    capabilities: [
-      "User Research & Journey Architecture",
-      "Interactive Prototyping & Motion Direction",
-      "Scalable Component Design Systems",
-      "Accessibility-First Interface Audits",
-    ],
-  },
-  {
-    id: "ai-automation",
-    index: "03",
-    title: "AI & Intelligent Automation",
-    shortDesc: "Practical intelligence woven cleanly into workflows.",
-    description:
-      "We integrate modern AI capabilities and thoughtful automation pipelines that eliminate repetitive overhead and unlock smarter digital experiences for teams and users.",
-    iconBg: "ic-amber",
-    iconName: "sparkles",
-    capabilities: [
-      "Custom AI-Powered Product Features",
-      "Workflow & Process Automation",
-      "Conversational Interfaces & Assistants",
-      "API Orchestration & Data Pipelines",
-    ],
-  },
-  {
-    id: "mobile-experiences",
-    index: "04",
-    title: "Mobile Product Engineering",
-    shortDesc: "Fluid native-feel apps engineered for every device.",
-    description:
-      "Responsive mobile-first experiences and cross-platform applications crafted to deliver tactile smoothness, offline reliability, and visual consistency everywhere.",
+      "We build intuitive mobile applications designed for everyday usability — combining clean navigation, essential screens, and seamless integration with your website.",
     iconBg: "ic-sky",
     iconName: "smartphone",
     capabilities: [
-      "Cross-Platform Mobile Applications",
-      "Progressive Web Apps (PWAs)",
-      "Gesture-Driven Micro-Interactions",
-      "App Architecture & Release Support",
-    ],
-  },
-  {
-    id: "brand-systems",
-    index: "05",
-    title: "Brand Identity & Visual Direction",
-    shortDesc: "Distinctive identities built to stand out quietly.",
-    description:
-      "We translate your company’s ambition into cohesive typography, visual language, art direction, and living brand guidelines that hold together across every touchpoint.",
-    iconBg: "ic-rose",
-    iconName: "palette",
-    capabilities: [
-      "Visual Identity & Typographic Systems",
-      "Digital Art Direction & 3D Concepting",
-      "Motion Language & Interaction Guides",
-      "Comprehensive Brand Playbooks",
-    ],
-  },
-  {
-    id: "cloud-engineering",
-    index: "06",
-    title: "Cloud & Scalable Engineering",
-    shortDesc: "Clean foundations built to grow without bottlenecks.",
-    description:
-      "Behind every refined interface sits dependable engineering. We architect modular backends, clean APIs, and modern cloud infrastructure engineered for reliability.",
-    iconBg: "ic-mint",
-    iconName: "cpu",
-    capabilities: [
-      "API Design & Backend Architecture",
-      "Cloud Deployment & CI/CD Pipelines",
-      "Database Modeling & Security Hygiene",
-      "Technical Strategy & Codebase Modernization",
+      "Clean, Mobile-Friendly Application UI",
+      "Smooth App Navigation & Screen Architecture",
+      "Core Business Screens & Essential Functionality",
+      "Seamless Website Integration Where Applicable",
+      "Add-On Pairing With Any Website Package",
     ],
   },
 ];
@@ -328,76 +258,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     deliverables: ["Architecture Blueprint", "API Specification", "CI/CD Workflow", "Documentation"],
     accentBg: "ic-mint",
-  },
-];
-
-export const WHY_RUDVIA: PrincipleItem[] = [
-  {
-    index: "01",
-    title: "Creativity Without Templates",
-    description:
-      "Every brand has a singular voice. We design original visual identities and bespoke interfaces from first principles instead of recycling generic agency layouts.",
-    accentClass: "ic-lime",
-  },
-  {
-    index: "02",
-    title: "Engineering Built to Endure",
-    description:
-      "Clean, readable, strictly typed code paired with accessible markup and fast performance ensures your product stays nimble long after launch day.",
-    accentClass: "ic-sky",
-  },
-  {
-    index: "03",
-    title: "Purposeful Motion & Craft",
-    description:
-      "Every scroll reveal, hover transition, and curved orbit serves clarity and delight — fluid, restrained, and respectful of user comfort and reduced-motion settings.",
-    accentClass: "ic-lavender",
-  },
-  {
-    index: "04",
-    title: "Transparent Collaboration",
-    description:
-      "You work directly with thinkers and builders. Clear milestones, open communication, and honest technical guidance keep every engagement calm and focused.",
-    accentClass: "ic-amber",
-  },
-];
-
-export const PROCESS_STEPS: ProcessStep[] = [
-  {
-    step: "01",
-    title: "Discover",
-    subtitle: "Clarity before craft",
-    description:
-      "We immerse ourselves in your goals, audience, and constraints — aligning vision, scope, and technical direction before writing a line of code.",
-    outputs: ["Project Brief", "Audience Mapping", "Technical Direction"],
-    accentClass: "ic-lime",
-  },
-  {
-    step: "02",
-    title: "Design",
-    subtitle: "Structure meets aesthetics",
-    description:
-      "We translate strategy into expressive wireframes, typographic systems, bespoke visual direction, and interactive prototypes you can experience early.",
-    outputs: ["Wireframes", "Visual Identity", "Interactive Prototype"],
-    accentClass: "ic-lavender",
-  },
-  {
-    step: "03",
-    title: "Build",
-    subtitle: "Precision engineering",
-    description:
-      "Clean frontend architecture, responsive layouts, fluid animations, and reliable backend integrations come together with disciplined quality checks.",
-    outputs: ["Clean Codebase", "Motion System", "API Integrations"],
-    accentClass: "ic-amber",
-  },
-  {
-    step: "04",
-    title: "Launch & Evolve",
-    subtitle: "Built to grow beyond day one",
-    description:
-      "After thorough responsiveness, accessibility, and performance verification, we launch smoothly and stay ready to iterate as your ambitions expand.",
-    outputs: ["QA & Optimization", "Smooth Deployment", "Future Roadmap"],
-    accentClass: "ic-mint",
   },
 ];
 

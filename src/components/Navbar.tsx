@@ -24,9 +24,7 @@ export function Navbar() {
       "about",
       "services",
       "work",
-      "why-rudvia",
       "pricing",
-      "process",
       "contact",
     ];
     let raf = 0;
@@ -50,10 +48,7 @@ export function Navbar() {
         }
       }
 
-      // Map intermediate/non-pill sections cleanly
-      if (current === "why-rudvia") {
-        setActiveId("work");
-      } else if (NAV_IDS.has(current)) {
+      if (NAV_IDS.has(current)) {
         setActiveId(current);
       } else {
         setActiveId("");

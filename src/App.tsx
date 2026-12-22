@@ -5,9 +5,7 @@ import { OrbitHero } from "@/components/ui/orbit-cards-hero";
 import { AboutSection } from "@/components/AboutSection";
 import { ServicesSection } from "@/components/ServicesSection";
 import { WorkSection } from "@/components/WorkSection";
-import { WhySection } from "@/components/WhySection";
 import { PricingSection } from "@/components/PricingSection";
-import { ProcessSection } from "@/components/ProcessSection";
 import { ContactSection } from "@/components/ContactSection";
 import { Footer } from "@/components/Footer";
 
@@ -28,9 +26,7 @@ export function App() {
           <AboutSection />
           <ServicesSection onSelectService={setPreselectedService} />
           <WorkSection onInquireSimilar={setPreselectedService} />
-          <WhySection />
           <PricingSection onSelectPackage={setPreselectedPackage} />
-          <ProcessSection />
           <ContactSection
             preselectedService={preselectedService}
             preselectedPackage={preselectedPackage}

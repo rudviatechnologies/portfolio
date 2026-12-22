@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, type CSSProperties } from "react";
-import { ArrowRight, Play, Sparkles, Compass, Code2, Cpu, Layers, Palette } from "lucide-react";
+import { ArrowRight, Play, Sparkles, Compass, Layers, Palette } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Bespoke Rudvia Technologies Orbit Hero, preserving the sculptural 3D curved glass card orbit,
@@ -151,17 +151,17 @@ type Panel = [number, number, number, number, string, any?];
 
 // [angle, arc, y, height, kind, extra]
 const ORBIT_PANELS: Panel[] = [
-  [-18.1, 34, -34, 84, "card", ["ic-g", "Design", "Editorial precision.", SPARK_ICON, "/assets/tile-glass.jpg"]],
-  [-4.9, 30, 102, 74, "card", ["ic-p", "Web", "Built for speed.", GLOBE_ICON]],
-  [47.3, 39, 43, 74, "card", ["ic-o", "AI & Auto", "Practical intelligence.", CPU_ICON]],
+  [-18.1, 34, -34, 84, "card", ["ic-g", "Websites", "Modern & responsive.", SPARK_ICON, "/assets/tile-glass.jpg"]],
+  [-4.9, 30, 102, 74, "card", ["ic-p", "Fast Load", "Built for speed.", GLOBE_ICON]],
+  [47.3, 39, 43, 74, "card", ["ic-o", "Mobile Apps", "Smooth & intuitive.", CPU_ICON]],
   [-41.5, 29, 86, 88, "tile", "/assets/tile-metal.jpg"],
   [44.3, 29, 156, 75, "tile", "/assets/tile-prism.jpg"],
-  [-103.8, 25, -30, 90, "card", ["ic-b", "Product", "Intuitive flows.", LAYER_ICON]],
+  [-103.8, 25, -30, 90, "card", ["ic-b", "Responsive", "Every screen size.", LAYER_ICON]],
   [112.6, 21, -22, 88, "drk"],
   [-105.2, 22, 90, 74, "tile", "/assets/tile-glass.jpg"],
   [-127.3, 16, 72, 78, "glass"],
-  [115.5, 26, 118, 72, "card", ["ic-k", "Brand", "Distinctive voice.", PALETTE_ICON]],
-  [150, 24, -30, 90, "card", ["ic-t", "Cloud", "Ready to scale.", CODE_ICON]],
+  [115.5, 26, 118, 72, "card", ["ic-k", "SEO Ready", "Search optimized.", PALETTE_ICON]],
+  [150, 24, -30, 90, "card", ["ic-t", "Clean Code", "Ready to grow.", CODE_ICON]],
   [178, 26, 70, 82, "tile", "/assets/tile-metal.jpg"],
   [-150, 22, -25, 98, "glass"],
   [-175, 18, 148, 52, "glass"],
@@ -194,19 +194,17 @@ export interface OrbitHeroProps {
 }
 
 const MOBILE_PILLARS = [
-  { label: "Web Platforms", desc: "Fast & expressive", icon: Sparkles, cls: "ic-lime" },
-  { label: "UI/UX Design", desc: "Calm & intuitive", icon: Layers, cls: "ic-lavender" },
-  { label: "AI & Automation", desc: "Smart workflows", icon: Cpu, cls: "ic-amber" },
-  { label: "Brand Systems", desc: "Distinctive voice", icon: Palette, cls: "ic-rose" },
-  { label: "Engineering", desc: "Built to scale", icon: Code2, cls: "ic-mint" },
-  { label: "Strategy", desc: "Clear direction", icon: Compass, cls: "ic-sky" },
+  { label: "Websites", desc: "Modern & responsive", icon: Sparkles, cls: "ic-lime" },
+  { label: "Mobile Apps", desc: "Smooth & intuitive", icon: Layers, cls: "ic-sky" },
+  { label: "WhatsApp Ready", desc: "Direct client chat", icon: Compass, cls: "ic-mint" },
+  { label: "SEO Ready", desc: "Built to be found", icon: Palette, cls: "ic-rose" },
 ];
 
 export function OrbitHero({
   eyebrow = "Rudvia Technologies",
   titleLine1 = "Create Without",
   titleLine2 = "Limits.",
-  subtitle = "We craft expressive digital products, web platforms, and intelligent systems\n— engineered for ambitious brands ready to build what’s next.",
+  subtitle = "We build modern, responsive websites and mobile applications\n— crafted for ambitious businesses ready to grow online.",
   primaryCta = "Explore our work",
   secondaryCta = "Start a project",
   primaryHref = "#work",
@@ -410,8 +408,8 @@ export function OrbitHero({
             >
               <span className="stack" aria-hidden="true">
                 <i className="ic-g">W</i>
-                <i className="ic-p">U</i>
-                <i className="ic-o">A</i>
+                <i className="ic-b">M</i>
+                <i className="ic-t">S</i>
                 <i className="plus">+</i>
               </span>
               <h4>
@@ -420,9 +418,9 @@ export function OrbitHero({
                 modern ambition.
               </h4>
               <p>
-                Web, mobile, AI &amp;
+                Website &amp; mobile
                 <br />
-                brand systems.
+                app development.
               </p>
             </div>
           </div>
@@ -458,10 +456,9 @@ export function OrbitHero({
             technology studio.
           </p>
           <div className="abs caps" aria-hidden="true">
-            <i className="ic-g">D</i>
-            <i className="ic-p">E</i>
-            <i className="ic-o">A</i>
-            <i className="ic-t">C</i>
+            <i className="ic-g">W</i>
+            <i className="ic-b">A</i>
+            <i className="ic-t">M</i>
             <i className="plus">+</i>
           </div>
 

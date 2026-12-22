@@ -61,14 +61,6 @@ export function Footer() {
                     </a>
                   </li>
                 ))}
-                <li>
-                  <a
-                    href="#contact"
-                    className="text-[14.5px] font-medium text-[#3c3b38] transition-colors hover:text-[#121212]"
-                  >
-                    Contact
-                  </a>
-                </li>
               </ul>
             </div>
 

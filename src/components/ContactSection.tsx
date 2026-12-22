@@ -662,7 +662,12 @@ export function ContactSection({
                     rel="noopener noreferrer"
                     aria-label={`${social.label} — ${social.handle}`}
                     title={social.label}
-                    className="grid h-11 w-11 place-items-center rounded-full bg-[#fdfcfa] text-[#141414] shadow-pill transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#141414] hover:text-white hover:shadow-pill-active"
+                    className={cn(
+                      "grid h-11 w-11 place-items-center rounded-full bg-[#fdfcfa] text-[#141414] shadow-pill transition-all duration-200 hover:-translate-y-0.5 hover:text-white hover:shadow-pill-active",
+                      social.id === "whatsapp"
+                        ? "hover:bg-[#25D366]"
+                        : "hover:bg-[#141414]"
+                    )}
                   >
                     <SocialIcon id={social.id} className="h-[18px] w-[18px]" />
                   </a>

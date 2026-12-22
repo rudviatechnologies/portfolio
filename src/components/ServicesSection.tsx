@@ -1,15 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  Cpu,
-  Globe,
-  Layers,
-  Palette,
-  Plus,
-  Smartphone,
-  Sparkles,
-} from "lucide-react";
+import { ArrowUpRight, Globe, Plus, Smartphone } from "lucide-react";
 import { SERVICES, type ServiceItem } from "@/data/rudvia";
 import { cn } from "@/lib/utils";
 import { Reveal, SectionEyebrow } from "@/components/ui/reveal";
@@ -17,10 +8,6 @@ import { Reveal, SectionEyebrow } from "@/components/ui/reveal";
 const ICON_MAP: Record<ServiceItem["iconName"], typeof Globe> = {
   globe: Globe,
   smartphone: Smartphone,
-  sparkles: Sparkles,
-  palette: Palette,
-  layers: Layers,
-  cpu: Cpu,
 };
 
 interface ServicesSectionProps {
@@ -28,7 +15,15 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onSelectService }: ServicesSectionProps) {
-  const [expandedId, setExpandedId] = useState<string | null>(SERVICES[0].id);
+  const [expandedIds, setExpandedIds] = useState<string[]>(() =>
+    SERVICES.map((s) => s.id)
+  );
+
+  const toggleService = (id: string) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
 
   return (
     <section
@@ -39,11 +34,11 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <Reveal>
-              <SectionEyebrow>Capabilities &amp; Services</SectionEyebrow>
+              <SectionEyebrow>Our Services</SectionEyebrow>
             </Reveal>
             <Reveal delay={0.08}>
               <h2 className="font-editorial mt-6 text-[clamp(2.3rem,4.4vw,3.85rem)] font-medium leading-[1.04] tracking-[-0.04em] text-[#121212]">
-                Designed to inspire.
+                Websites &amp; mobile apps.
                 <br />
                 <span className="font-normal italic">Engineered to perform.</span>
               </h2>
@@ -51,23 +46,22 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
           </div>
           <Reveal delay={0.14}>
             <p className="max-w-md text-[15.5px] leading-[1.68] text-[#6f6e6a]">
-              Six focused disciplines crafted to work harmoniously — whether you are
-              launching a flagship product, shaping an identity, or modernizing core
-              systems.
+              Two focused services crafted to work seamlessly together — modern
+              websites and mobile applications built to help your business grow online.
             </p>
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-6 md:grid-cols-2">
           {SERVICES.map((service, i) => {
             const Icon = ICON_MAP[service.iconName];
-            const isOpen = expandedId === service.id;
+            const isOpen = expandedIds.includes(service.id);
 
             return (
-              <Reveal key={service.id} delay={0.06 * i}>
+              <Reveal key={service.id} delay={0.08 * i}>
                 <div
                   className={cn(
-                    "group flex h-full flex-col rounded-[26px] bg-[#fdfcfa] p-7 transition-all duration-300 sm:p-8",
+                    "group flex h-full flex-col rounded-[28px] bg-[#fdfcfa] p-8 transition-all duration-300 sm:p-10",
                     isOpen
                       ? "shadow-card"
                       : "shadow-pill hover:-translate-y-1 hover:shadow-card"
@@ -77,34 +71,34 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                   <div className="flex items-start justify-between">
                     <span
                       className={cn(
-                        "grid h-12 w-12 place-items-center rounded-[14px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-transform duration-300 group-hover:scale-105",
+                        "grid h-14 w-14 place-items-center rounded-[16px] text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6)] transition-transform duration-300 group-hover:scale-105",
                         service.iconBg
                       )}
                     >
-                      <Icon className="h-5 w-5" strokeWidth={1.8} />
+                      <Icon className="h-6 w-6" strokeWidth={1.8} />
                     </span>
-                    <span className="text-[12px] font-medium tabular-nums text-[#9e9c96]">
+                    <span className="text-[12.5px] font-medium tabular-nums text-[#9e9c96]">
                       {service.index}
                     </span>
                   </div>
 
                   {/* Title & Summary */}
-                  <h3 className="mt-7 text-[20px] font-medium tracking-[-0.025em] text-[#141414]">
+                  <h3 className="mt-8 text-[24px] font-medium tracking-[-0.025em] text-[#141414]">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-[1.62] text-[#6f6e6a]">
+                  <p className="mt-3 text-[15.2px] leading-[1.65] text-[#6f6e6a]">
                     {service.description}
                   </p>
 
                   {/* Interactive Expandable Capabilities */}
-                  <div className="mt-auto pt-6">
+                  <div className="mt-auto pt-7">
                     <button
                       type="button"
-                      onClick={() => setExpandedId(isOpen ? null : service.id)}
+                      onClick={() => toggleService(service.id)}
                       aria-expanded={isOpen}
-                      className="flex w-full items-center justify-between border-t border-[#ebe9e4] pt-4 text-left text-[12.5px] font-medium text-[#1b1b1b] transition-colors hover:text-[#121212]"
+                      className="flex w-full items-center justify-between border-t border-[#ebe9e4] pt-4 text-left text-[13px] font-medium text-[#1b1b1b] transition-colors hover:text-[#121212]"
                     >
-                      <span>{isOpen ? "Hide capabilities" : "Explore capabilities"}</span>
+                      <span>{isOpen ? "Hide what's included" : "View what's included"}</span>
                       <span
                         className={cn(
                           "grid h-6 w-6 place-items-center rounded-full bg-[#f1efea] transition-transform duration-300",
@@ -124,11 +118,11 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                           className="overflow-hidden"
                         >
-                          <ul className="mt-4 space-y-2">
+                          <ul className="mt-4 space-y-2.5">
                             {service.capabilities.map((cap) => (
                               <li
                                 key={cap}
-                                className="flex items-start gap-2.5 text-[13.2px] leading-[1.5] text-[#555450]"
+                                className="flex items-start gap-2.5 text-[14px] leading-[1.5] text-[#454440]"
                               >
                                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#141414]" />
                                 <span>{cap}</span>
@@ -138,9 +132,9 @@ export function ServicesSection({ onSelectService }: ServicesSectionProps) {
                           <a
                             href="#contact"
                             onClick={() => onSelectService?.(service.title)}
-                            className="mt-5 inline-flex items-center gap-1.5 text-[12.8px] font-medium text-[#141414] underline decoration-[#d9d7d2] underline-offset-4 transition-colors hover:decoration-[#141414]"
+                            className="mt-6 inline-flex items-center gap-1.5 rounded-full bg-[#141414] px-5 py-2.5 text-[13px] font-medium text-white transition-all hover:bg-[#232323]"
                           >
-                            <span>Inquire about this service</span>
+                            <span>Inquire about {service.title.toLowerCase()}</span>
                             <ArrowUpRight className="h-3.5 w-3.5" />
                           </a>
                         </motion.div>
