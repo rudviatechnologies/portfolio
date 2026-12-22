@@ -26,7 +26,25 @@
     <meta name="googlebot" content="index, follow" />
     <meta name="language" content="English" />
     <meta name="theme-color" content="#fbfaf7" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("rudvia-theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var isDark = saved ? saved === "dark" : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add("dark");
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute("content", "#0e0e0d");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Canonical URL (update if your chosen Vercel URL is different) -->
     <link rel="canonical" href="https://rudviatechnologies.vercel.app/" />

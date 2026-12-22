@@ -2,9 +2,7 @@ export type ProjectCategory =
   | "All"
   | "Web Platforms"
   | "Product Design"
-  | "AI & Automation"
-  | "Brand Systems"
-  | "Cloud & Engineering";
+  | "Brand Systems";
 
 export interface ServiceItem {
   id: string;
@@ -152,9 +150,7 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
   "All",
   "Web Platforms",
   "Product Design",
-  "AI & Automation",
   "Brand Systems",
-  "Cloud & Engineering",
 ];
 
 // Clearly labeled placeholder / concept showcases (no fabricated client names or achievements)
@@ -200,26 +196,6 @@ export const PROJECTS: ProjectItem[] = [
     accentBg: "ic-lavender",
   },
   {
-    id: "intelligent-workflow-engine",
-    title: "Refract — AI Workflow Concept",
-    category: "AI & Automation",
-    label: "Concept Showcase · Placeholder",
-    year: "Intelligent Systems",
-    summary:
-      "An internal R&D exploration showcasing human-in-the-loop automation, calm prompt canvases, and transparent AI orchestration.",
-    image: "/assets/work-ai.jpg",
-    aspect: "standard",
-    overview:
-      "Technology should amplify human judgment, not obscure it. This concept pairs clean visual flow mapping with structured AI outputs so teams stay confidently in control.",
-    focusAreas: [
-      "Visual pipeline composition with predictable guardrails",
-      "Human-readable summaries and clear status feedback",
-      "Modular API connectors adaptable to existing stacks",
-    ],
-    deliverables: ["System Architecture", "AI UX Patterns", "API Integration Blueprint"],
-    accentBg: "ic-amber",
-  },
-  {
     id: "monolith-brand-system",
     title: "Tactile Brand Language System",
     category: "Brand Systems",
@@ -238,26 +214,6 @@ export const PROJECTS: ProjectItem[] = [
     ],
     deliverables: ["Brand Strategy", "Typography System", "Color Architecture", "Digital Guidelines"],
     accentBg: "ic-rose",
-  },
-  {
-    id: "modular-cloud-foundation",
-    title: "Modular Cloud Blueprint",
-    category: "Cloud & Engineering",
-    label: "Concept Showcase · Placeholder",
-    year: "Platform Architecture",
-    summary:
-      "A scalable service-architecture concept built for high availability, clean observability, and zero-friction feature evolution.",
-    image: "/assets/work-cloud.jpg",
-    aspect: "wide",
-    overview:
-      "Great experiences rely on quiet strength underneath. This blueprint outlines clean service boundaries, automated deployment pipelines, and maintainable TypeScript foundations.",
-    focusAreas: [
-      "Composable API layer with strict type safety",
-      "Automated testing, linting, and preview deployment workflow",
-      "Observability-ready structure built for future growth",
-    ],
-    deliverables: ["Architecture Blueprint", "API Specification", "CI/CD Workflow", "Documentation"],
-    accentBg: "ic-mint",
   },
 ];
 
@@ -388,12 +344,12 @@ export const PRICING_DATA = {
   ],
   paymentTerms: [
     {
-      percentage: "50%",
+      percentage: "30%",
       title: "Advance",
       subtitle: "Project Confirmation",
     },
     {
-      percentage: "50%",
+      percentage: "70%",
       title: "Final Delivery",
       subtitle: "Upon completion & handover",
     },

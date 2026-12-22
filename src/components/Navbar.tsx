@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { BRAND, NAV_LINKS } from "@/data/rudvia";
 import { cn } from "@/lib/utils";
@@ -9,7 +9,27 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState<string>("");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isDark, setIsDark] = useState<boolean>(() =>
+    typeof document !== "undefined"
+      ? document.documentElement.classList.contains("dark")
+      : false
+  );
   const clickLockUntilRef = useRef<number>(0);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("rudvia-theme", next ? "dark" : "light");
+    } catch {
+      // ignore storage errors
+    }
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) {
+      meta.setAttribute("content", next ? "#0e0e0d" : "#fbfaf7");
+    }
+  };
 
   const handleNavClick = (id: string) => {
     setActiveId(id);
@@ -148,8 +168,42 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* Right Primary Action */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Primary Action + Theme Toggle */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex h-[38px] w-[38px] items-center justify-center rounded-full bg-[#fbfaf7]/90 text-[#141414] shadow-pill backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {isDark ? (
+                <motion.span
+                  key="sun"
+                  initial={{ opacity: 0, rotate: -60, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: 60, scale: 0.7 }}
+                  transition={{ duration: 0.2 }}
+                  className="grid place-items-center"
+                >
+                  <Sun className="h-4 w-4" />
+                </motion.span>
+              ) : (
+                <motion.span
+                  key="moon"
+                  initial={{ opacity: 0, rotate: 60, scale: 0.7 }}
+                  animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                  exit={{ opacity: 0, rotate: -60, scale: 0.7 }}
+                  transition={{ duration: 0.2 }}
+                  className="grid place-items-center"
+                >
+                  <Moon className="h-4 w-4" />
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </button>
+
           <a
             href="#contact"
             onClick={() => handleNavClick("")}

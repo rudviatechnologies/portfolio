@@ -249,10 +249,11 @@ export function ContactSection({
               </div>
             </Reveal>
 
-            {/* Contact Detail Cards */}
+            {/* Unified Contact Details Card */}
             <Reveal delay={0.22}>
-              <div className="mt-10 space-y-3.5">
-                <div className="flex items-center justify-between gap-3 rounded-[20px] bg-[#fdfcfa] p-5 shadow-pill">
+              <div className="mt-10 overflow-hidden rounded-[24px] bg-[#fdfcfa] shadow-card divide-y divide-[#ebe9e4]">
+                {/* Email Row */}
+                <div className="flex items-center justify-between gap-3 p-5 sm:px-6">
                   <div className="flex min-w-0 items-center gap-3.5">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
                       <Mail className="h-4 w-4" />
@@ -272,7 +273,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => handleCopy(BRAND.email, setCopied)}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
                     aria-label="Copy email address"
                   >
                     {copied ? (
@@ -289,7 +290,8 @@ export function ContactSection({
                   </button>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-[20px] bg-[#fdfcfa] p-5 shadow-pill">
+                {/* Contact No. Row */}
+                <div className="flex items-center justify-between gap-3 p-5 sm:px-6">
                   <div className="flex min-w-0 items-center gap-3.5">
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
                       <Phone className="h-4 w-4" />
@@ -309,7 +311,7 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => handleCopy(BRAND.phone, setCopiedPhone)}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
                     aria-label="Copy contact number"
                   >
                     {copiedPhone ? (
@@ -326,11 +328,12 @@ export function ContactSection({
                   </button>
                 </div>
 
-                <div className="flex items-center gap-3.5 rounded-[20px] bg-[#fdfcfa] p-5 shadow-pill">
+                {/* Location Row */}
+                <div className="flex items-center gap-3.5 p-5 sm:px-6">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
                     <MapPin className="h-4 w-4" />
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
                       Studio Presence
                     </div>

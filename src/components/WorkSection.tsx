@@ -86,7 +86,7 @@ export function WorkSection({ onInquireSimilar }: WorkSectionProps) {
                   className={cn(
                     "relative rounded-full px-4 py-2 text-[13px] font-medium tracking-[-0.01em] transition-colors duration-200",
                     isActive
-                      ? "text-white"
+                      ? "text-white dark:text-[#121212]"
                       : "bg-[#fdfcfa] text-[#555450] shadow-pill hover:text-[#121212]"
                   )}
                 >
@@ -107,13 +107,10 @@ export function WorkSection({ onInquireSimilar }: WorkSectionProps) {
         {/* Showcase Grid */}
         <motion.div
           layout
-          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-6"
+          className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
-            {filtered.map((project, idx) => {
-              const isWide =
-                activeCategory === "All" && (idx === 0 || idx === 4);
-
+            {filtered.map((project) => {
               return (
                 <motion.article
                   key={project.id}
@@ -124,8 +121,7 @@ export function WorkSection({ onInquireSimilar }: WorkSectionProps) {
                   transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
                   className={cn(
                     "group flex flex-col overflow-hidden rounded-[26px] bg-[#fdfcfa] shadow-pill transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover",
-                    isWide ? "lg:col-span-3" : "lg:col-span-2",
-                    activeCategory !== "All" && "lg:col-span-3"
+                    activeCategory !== "All" && "md:col-span-2 lg:col-span-2"
                   )}
                 >
                   <button

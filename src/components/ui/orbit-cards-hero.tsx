@@ -169,10 +169,10 @@ const ORBIT_PANELS: Panel[] = [
 
 function renderPanelInner(k: string, x: any, W: string, H: number) {
   if (k === "card") {
-    const bgOverlay = x[4]
-      ? `background:linear-gradient(90deg,rgba(251,251,250,.96) 44%,rgba(251,251,250,.38)),url(${x[4]}) center/cover;`
-      : "";
-    return `<div class="pn glass" style="width:${W}px;height:${H}px;${bgOverlay}"><div class="ct"><i class="${x[0]}">${x[3]}</i><b style="top:${H / 2 - 20}px">${x[1]}</b><small style="top:${H / 2 + 5}px">${x[2]}</small></div></div>`;
+    if (x[4]) {
+      return `<div class="pn glass pn-photo" style="width:${W}px;height:${H}px;--pn-img:url(${x[4]})"><div class="ct"><i class="${x[0]}">${x[3]}</i><b style="top:${H / 2 - 20}px">${x[1]}</b><small style="top:${H / 2 + 5}px">${x[2]}</small></div></div>`;
+    }
+    return `<div class="pn glass" style="width:${W}px;height:${H}px"><div class="ct"><i class="${x[0]}">${x[3]}</i><b style="top:${H / 2 - 20}px">${x[1]}</b><small style="top:${H / 2 + 5}px">${x[2]}</small></div></div>`;
   }
   if (k === "tile") {
     return `<div class="pn tile" style="width:${W}px;height:${H}px;background-image:url(${x});background-position:50% 50%"></div>`;
@@ -525,7 +525,7 @@ export function OrbitHero({
               alt="Sculptural porcelain and brushed obsidian centerpiece representing Rudvia Technologies"
               decoding="async"
               fetchPriority="high"
-              className="h-full w-full object-contain mix-blend-multiply"
+              className="mobile-centerpiece h-full w-full object-contain mix-blend-multiply"
               style={{
                 maskImage: "radial-gradient(ellipse 75% 84% at 50% 58%, #000 58%, transparent 100%)",
                 WebkitMaskImage:
