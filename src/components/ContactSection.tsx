@@ -251,20 +251,20 @@ export function ContactSection({
 
             {/* Unified Contact Details Card */}
             <Reveal delay={0.22}>
-              <div className="mt-10 overflow-hidden rounded-[24px] bg-[#fdfcfa] shadow-card divide-y divide-[#ebe9e4]">
+              <div className="mt-8 space-y-3 rounded-[20px] bg-[#fdfcfa] p-4 shadow-card sm:p-5">
                 {/* Email Row */}
-                <div className="flex items-center justify-between gap-3 p-5 sm:px-6">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
-                      <Mail className="h-4 w-4" />
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f1efea] text-[#141414]">
+                      <Mail className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
+                      <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
                         Email
                       </div>
                       <a
                         href={`mailto:${BRAND.email}`}
-                        className="block truncate text-[14.5px] font-medium text-[#141414] hover:underline"
+                        className="block truncate text-[13.5px] font-medium text-[#141414] hover:underline"
                       >
                         {BRAND.email}
                       </a>
@@ -273,17 +273,17 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => handleCopy(BRAND.email, setCopied)}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-[#f1efea] px-2.5 text-[11px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
                     aria-label="Copy email address"
                   >
                     {copied ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-3 w-3" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-3 w-3" />
                         <span>Copy</span>
                       </>
                     )}
@@ -291,18 +291,18 @@ export function ContactSection({
                 </div>
 
                 {/* Contact No. Row */}
-                <div className="flex items-center justify-between gap-3 p-5 sm:px-6">
-                  <div className="flex min-w-0 items-center gap-3.5">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
-                      <Phone className="h-4 w-4" />
+                <div className="flex items-center justify-between gap-2.5">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f1efea] text-[#141414]">
+                      <Phone className="h-3.5 w-3.5" />
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
+                      <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
                         Contact No.
                       </div>
                       <a
                         href={BRAND.phoneHref}
-                        className="block truncate text-[14.5px] font-medium text-[#141414] hover:underline"
+                        className="block truncate text-[13.5px] font-medium text-[#141414] hover:underline"
                       >
                         {BRAND.phone}
                       </a>
@@ -311,17 +311,17 @@ export function ContactSection({
                   <button
                     type="button"
                     onClick={() => handleCopy(BRAND.phone, setCopiedPhone)}
-                    className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full bg-[#f1efea] px-3 text-[12px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
+                    className="inline-flex h-7 shrink-0 items-center gap-1 rounded-full bg-[#f1efea] px-2.5 text-[11px] font-medium text-[#141414] transition-colors hover:bg-[#141414] hover:text-white"
                     aria-label="Copy contact number"
                   >
                     {copiedPhone ? (
                       <>
-                        <Check className="h-3.5 w-3.5" />
+                        <Check className="h-3 w-3" />
                         <span>Copied</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5" />
+                        <Copy className="h-3 w-3" />
                         <span>Copy</span>
                       </>
                     )}
@@ -329,15 +329,15 @@ export function ContactSection({
                 </div>
 
                 {/* Location Row */}
-                <div className="flex items-center gap-3.5 p-5 sm:px-6">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#f1efea] text-[#141414]">
-                    <MapPin className="h-4 w-4" />
+                <div className="flex items-center gap-3">
+                  <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#f1efea] text-[#141414]">
+                    <MapPin className="h-3.5 w-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8b8a87]">
                       Studio Presence
                     </div>
-                    <div className="text-[14.5px] font-medium text-[#141414]">
+                    <div className="text-[13.5px] font-medium text-[#141414]">
                       {BRAND.location}
                     </div>
                   </div>
