@@ -28,16 +28,11 @@
     <meta name="theme-color" content="#fbfaf7" />
     <meta name="color-scheme" content="light dark" />
 
-    <!-- Prevent theme flash before React mounts -->
+    <!-- Default to light theme on first visit; remember user choice -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("rudvia-theme");
-          var prefersDark =
-            window.matchMedia &&
-            window.matchMedia("(prefers-color-scheme: dark)").matches;
-          var isDark = saved ? saved === "dark" : prefersDark;
-          if (isDark) {
+          if (localStorage.getItem("rudvia-theme") === "dark") {
             document.documentElement.classList.add("dark");
             var meta = document.querySelector('meta[name="theme-color"]');
             if (meta) meta.setAttribute("content", "#0e0e0d");
